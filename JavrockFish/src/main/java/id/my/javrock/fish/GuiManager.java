@@ -44,6 +44,10 @@ public class GuiManager implements Listener {
         }
     }
 
+    public void openMainMenu(Player player) {
+        openUpgradeMenu(player);
+    }
+
     public void openUpgradeMenu(Player player) {
         UpgradeMenuHolder holder = new UpgradeMenuHolder();
         Component title = TextUtil.gradientSmallCaps("Javrock Fish Upgrade", "#0A2472", "#00D2FF");
