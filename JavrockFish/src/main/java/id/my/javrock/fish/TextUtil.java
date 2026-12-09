@@ -1,10 +1,28 @@
-public static Component gradientSmallCaps(String text, String startHex, String endHex) {
+package id.my.javrock.fish;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+
+public class TextUtil {
+
+    private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
+
+    public static Component parse(String text) {
+        if (text == null || text.isEmpty()) {
+            return Component.empty();
+        }
+        return MINI_MESSAGE.deserialize(text);
+    }
+
+    public static Component gradientSmallCaps(String text, String startHex, String endHex) {
         String small = toSmallCaps(text);
         return parse("<gradient:" + startHex + ":" + endHex + ">" + small + "</gradient>");
     }
 
     public static String toSmallCaps(String input) {
-        if (input == null) return "";
+        if (input == null) {
+            return "";
+        }
         StringBuilder sb = new StringBuilder(input.length());
         for (char c : input.toCharArray()) {
             switch (Character.toLowerCase(c)) {
@@ -39,3 +57,4 @@ public static Component gradientSmallCaps(String text, String startHex, String e
         }
         return sb.toString();
     }
+}
