@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>JavrockFish</name>
-    <description>Custom Fishing, Upgrade Rods, Rare Fish & 3x3 Blast Pickaxe for Javrock SMP</description>
+    <description>Custom Fishing, Upgrade Rods, Rare Fish &amp; 3x3 Blast Pickaxe for Javrock SMP</description>
 
     <properties>
         <java.version>21</java.version>
