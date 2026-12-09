@@ -73,14 +73,17 @@ public class ConfigManager {
                 Material mat = Material.matchMaterial(s.getString("material", "COD"));
                 if (mat == null) mat = Material.COD;
                 int cmd = s.getInt("custom-model-data", 0);
+                int tier = s.getInt("tier", 1);
                 int minRodTier = s.getInt("min-rod-tier", 1);
                 double chance = s.getDouble("chance", 1.0);
                 double sellMoney = s.getDouble("sell-money", s.getDouble("price", 0.0));
                 int sellPoints = s.getInt("sell-points", s.getInt("points", 0));
                 boolean sellable = s.getBoolean("sellable", sellMoney > 0 || sellPoints > 0);
+                String gradStart = s.getString("gradient-start", "#00d2ff");
+                String gradEnd = s.getString("gradient-end", "#3a7bd5");
                 List<String> lore = s.getStringList("lore");
 
-                fishes.put(id, new FishModels.RareFish(id, name, mat, cmd, minRodTier, chance, sellMoney, sellPoints, sellable, lore));
+                fishes.put(id, new FishModels.RareFish(id, name, mat, cmd, tier, minRodTier, chance, sellMoney, sellPoints, sellable, gradStart, gradEnd, lore));
             }
         }
     }
@@ -116,6 +119,10 @@ public class ConfigManager {
 
     public String getMainGuiTitle() {
         return getConfig().getString("gui.main-title", "<gradient:#00d2ff:#3a7bd5><bold>ᴊᴀᴠʀᴏᴄᴋ ꜰɪsʜɪɴɢ</bold></gradient>");
+    }
+
+    public String getFishGuiTitle() {
+        return getConfig().getString("gui.fish-title", "<gradient:#00d2ff:#3a7bd5><bold>ᴅᴀꜰᴛᴀʀ ɪᴋᴀɴ ʟᴀɴɢᴋᴀ</bold></gradient>");
     }
 
     public String getNpcName() {
