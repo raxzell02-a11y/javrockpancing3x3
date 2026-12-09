@@ -3,6 +3,7 @@ package id.my.javrock.fish;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,18 +14,18 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.NamespacedKey;
+import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class GuiManager implements Listener {
 
-    private final JavrockFish plugin;
+    private final Plugin plugin;
     private final ConfigManager configManager;
     private final NamespacedKey tierKey;
 
-    public GuiManager(JavrockFish plugin, ConfigManager configManager) {
+    public GuiManager(Plugin plugin, ConfigManager configManager) {
         this.plugin = plugin;
         this.configManager = configManager;
         this.tierKey = new NamespacedKey(plugin, "upgrade_tier");
@@ -49,7 +50,6 @@ public class GuiManager implements Listener {
         Inventory inv = Bukkit.createInventory(holder, 27, title);
         holder.setInventory(inv);
 
-        // Contoh tier kelipatan 10 sampai 60 (sesuaikan dengan config/logika kamu)
         int[] tiers = {10, 20, 30, 40, 50, 60};
         int slot = 10;
 
@@ -79,7 +79,7 @@ public class GuiManager implements Listener {
         }
 
         String tierStr = String.valueOf(tier);
-        String costStr = String.valueOf(tier); // contoh biaya Kerang Olympus = tier
+        String costStr = String.valueOf(tier);
 
         meta.displayName(TextUtil.parse(
                 "<gradient:#00D2FF:#0A2472><b>Pancing Tier " + tierStr + "</b></gradient>"
