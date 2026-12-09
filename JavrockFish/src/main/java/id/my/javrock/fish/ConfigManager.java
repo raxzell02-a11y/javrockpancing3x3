@@ -1,5 +1,6 @@
 package id.my.javrock.fish;
 
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
@@ -18,13 +19,15 @@ public class ConfigManager {
     private final JavaPlugin plugin;
     private final Map<Integer, FishModels.RodTier> rods = new LinkedHashMap<>();
     private final Map<String, FishModels.RareFish> fishes = new LinkedHashMap<>();
+    private Location pos1;
+    private Location pos2;
 
     public ConfigManager(JavaPlugin plugin) {
         this.plugin = plugin;
-        reload();
+        loadAll();
     }
 
-    public void reload() {
+    public void loadAll() {
         plugin.saveDefaultConfig();
         plugin.reloadConfig();
         FileConfiguration cfg = plugin.getConfig();
@@ -38,6 +41,9 @@ public class ConfigManager {
                 if (s == null) continue;
 
                 String name = s.getString("name", "Rod Tier " + tier);
+                String gradStart = s.getString("gradient-start", "#00d2ff");
+                String gradEnd = s.getString("gradient-end", "#3a7bd5");
+                double price = s.getDouble("price", 0.0);
                 int upgradeCost = s.getInt("upgrade-cost-next", 16);
                 double rareBonus = s.getDouble("rare-bonus", 0.0);
                 List<String> lore = s.getStringList("lore");
@@ -52,7 +58,7 @@ public class ConfigManager {
                         }
                     }
                 }
-                rods.put(tier, new FishModels.RodTier(tier, name, upgradeCost, rareBonus, lore, enchants));
+                rods.put(tier, new FishModels.RodTier(tier, name, gradStart, gradEnd, price, upgradeCost, rareBonus, lore, enchants));
             }
         }
 
@@ -67,18 +73,49 @@ public class ConfigManager {
                 Material mat = Material.matchMaterial(s.getString("material", "COD"));
                 if (mat == null) mat = Material.COD;
                 int cmd = s.getInt("custom-model-data", 0);
+                int minRodTier = s.getInt("min-rod-tier", 1);
                 double chance = s.getDouble("chance", 1.0);
-                double sellMoney = s.getDouble("sell-money", 0.0);
-                int sellPoints = s.getInt("sell-points", 0);
+                double sellMoney = s.getDouble("sell-money", s.getDouble("price", 0.0));
+                int sellPoints = s.getInt("sell-points", s.getInt("points", 0));
+                boolean sellable = s.getBoolean("sellable", sellMoney > 0 || sellPoints > 0);
                 List<String> lore = s.getStringList("lore");
 
-                fishes.put(id, new FishModels.RareFish(id, name, mat, cmd, chance, sellMoney, sellPoints, lore));
+                fishes.put(id, new FishModels.RareFish(id, name, mat, cmd, minRodTier, chance, sellMoney, sellPoints, sellable, lore));
             }
         }
     }
 
+    public void reload() {
+        loadAll();
+    }
+
+    public void setPos1(Location loc) {
+        this.pos1 = loc != null ? loc.clone() : null;
+    }
+
+    public void setPos2(Location loc) {
+        this.pos2 = loc != null ? loc.clone() : null;
+    }
+
+    public Location getPos1() {
+        return pos1;
+    }
+
+    public Location getPos2() {
+        return pos2;
+    }
+
+    public void clearZone() {
+        this.pos1 = null;
+        this.pos2 = null;
+    }
+
     public FileConfiguration getConfig() {
         return plugin.getConfig();
+    }
+
+    public String getMainGuiTitle() {
+        return getConfig().getString("gui.main-title", "<gradient:#00d2ff:#3a7bd5><bold>ᴊᴀᴠʀᴏᴄᴋ ꜰɪsʜɪɴɢ</bold></gradient>");
     }
 
     public String getNpcName() {
@@ -87,6 +124,26 @@ public class ConfigManager {
 
     public String getNpcTradeTitle() {
         return getConfig().getString("npc.trade-title", "<aqua>Trade Pancingan");
+    }
+
+    public String getUpgradeItemName() {
+        return getConfig().getString("items.upgrade-crystal.name", "<gradient:#38ef7d:#11998e><bold>ᴍᴜᴛɪᴀʀᴀ ᴀʀᴜs</bold></gradient>");
+    }
+
+    public String getUpgradeItemGradStart() {
+        return getConfig().getString("items.upgrade-crystal.gradient-start", "#38ef7d");
+    }
+
+    public String getUpgradeItemGradEnd() {
+        return getConfig().getString("items.upgrade-crystal.gradient-end", "#11998e");
+    }
+
+    public double getBaitUnitPrice() {
+        return getConfig().getDouble("items.bait.unit-price", 50.0);
+    }
+
+    public String getPointsGiveCommand() {
+        return getConfig().getString("points.give-command", "points give %player% %amount%");
     }
 
     public int getMaxRodTier() {
