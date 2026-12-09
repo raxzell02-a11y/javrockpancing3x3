@@ -18,6 +18,8 @@ import java.util.Map;
 
 public class ItemFactory {
 
+    public static final long FOUR_DAYS_MILLIS = 4L * 24L * 60L * 60L * 1000L;
+
     private final ConfigManager configManager;
     public final NamespacedKey fishNpcKey;
     public final NamespacedKey rodTierKey;
@@ -39,6 +41,8 @@ public class ItemFactory {
     }
 
     public ItemStack createRod(FishModels.RodTier rod) {
+        if (rod == null) return new ItemStack(Material.FISHING_ROD);
+
         ItemStack item = new ItemStack(Material.FISHING_ROD);
         ItemMeta meta = item.getItemMeta();
         meta.displayName(TextUtil.parse(rod.getName()));
@@ -136,6 +140,10 @@ public class ItemFactory {
         return item.getItemMeta().getPersistentDataContainer().get(rareFishIdKey, PersistentDataType.STRING);
     }
 
+    public String getFishId(ItemStack item) {
+        return getRareFishId(item);
+    }
+
     public ItemStack createBlastPickaxe() {
         String name = configManager.getConfig().getString("items.blast-pickaxe.name", "<red>Pickaxe Blast Lv.1 (3x3)");
         Material mat = Material.matchMaterial(configManager.getConfig().getString("items.blast-pickaxe.material", "NETHERITE_PICKAXE"));
@@ -169,7 +177,8 @@ public class ItemFactory {
         if (!isBlastPickaxe(item)) return;
         ItemMeta meta = item.getItemMeta();
         if (!meta.getPersistentDataContainer().has(blastExpireKey, PersistentDataType.LONG)) {
-            long expireAt = System.currentTimeMillis() + configManager.getBlastPickaxeDurationMillis();
+            long duration = Math.max(FOUR_DAYS_MILLIS, configManager.getBlastPickaxeDurationMillis());
+            long expireAt = System.currentTimeMillis() + duration;
             meta.getPersistentDataContainer().set(blastExpireKey, PersistentDataType.LONG, expireAt);
 
             List<Component> lore = meta.hasLore() && meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
