@@ -54,25 +54,32 @@ public class FishModels {
         private final String name;
         private final Material material;
         private final int customModelData;
+        private final int tier;
         private final int minRodTier;
         private final double chance;
         private final double price;
         private final int points;
         private final boolean sellable;
+        private final String gradientStart;
+        private final String gradientEnd;
         private final List<String> lore;
 
         public RareFish(String id, String name, Material material, int customModelData,
-                        int minRodTier, double chance, double price, int points,
-                        boolean sellable, List<String> lore) {
+                        int tier, int minRodTier, double chance, double price, int points,
+                        boolean sellable, String gradientStart, String gradientEnd,
+                        List<String> lore) {
             this.id = id;
             this.name = name;
             this.material = material;
             this.customModelData = customModelData;
+            this.tier = tier;
             this.minRodTier = minRodTier;
             this.chance = chance;
             this.price = price;
             this.points = points;
             this.sellable = sellable;
+            this.gradientStart = gradientStart;
+            this.gradientEnd = gradientEnd;
             this.lore = lore;
         }
 
@@ -81,6 +88,8 @@ public class FishModels {
         public String getName() { return name; }
         public Material getMaterial() { return material; }
         public int getCustomModelData() { return customModelData; }
+        public int tier() { return tier; }
+        public int getTier() { return tier; }
         public int minRodTier() { return minRodTier; }
         public int getMinRodTier() { return minRodTier; }
         public double getChance() { return chance; }
@@ -90,6 +99,8 @@ public class FishModels {
         public int getSellPoints() { return points; }
         public boolean sellable() { return sellable; }
         public boolean isSellable() { return sellable; }
+        public String gradientStart() { return gradientStart; }
+        public String gradientEnd() { return gradientEnd; }
         public List<String> getLore() { return lore; }
     }
 }
