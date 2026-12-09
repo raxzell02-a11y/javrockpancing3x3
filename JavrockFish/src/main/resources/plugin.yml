@@ -1,0 +1,17 @@
+name: JavrockFish
+version: '${project.version}'
+main: id.my.javrock.fish.JavrockFishPlugin
+api-version: '1.21'
+authors: [Javrock]
+softdepend: [Vault, PlayerPoints]
+
+commands:
+  jfish:
+    description: Admin command untuk JavrockFish
+    permission: javrockfish.admin
+  fishnpc:
+    description: Kelola NPC Nelayan JavrockFish
+    permission: javrockfish.admin
+  jualikan:
+    description: Buka menu jual ikan hasil pancingan
+    aliases: [sellfish, fishsell]

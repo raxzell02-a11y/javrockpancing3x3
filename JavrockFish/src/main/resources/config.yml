@@ -1,0 +1,149 @@
+npc:
+  name: "<gradient:#00d2ff:#3a7bd5><bold>ɴᴇʟᴀʏᴀɴ ᴊᴀᴠʀᴏᴄᴋ</bold></gradient>"
+  trade-title: "<gradient:#00d2ff:#3a7bd5><bold>ᴜᴘɢʀᴀᴅᴇ & ᴛʀᴀᴅᴇ ᴘᴀɴᴄɪɴɢᴀɴ</bold></gradient>"
+
+items:
+  upgrade-crystal:
+    name: "<gradient:#38ef7d:#11998e><bold>ᴍᴜᴛɪᴀʀᴀ ᴀʀᴜs</bold></gradient>"
+    material: NAUTILUS_SHELL
+    custom-model-data: 2001
+    lore:
+      - "<gray>Bahan utama untuk meng-upgrade"
+      - "<gray>pancingan ke tier lebih tinggi."
+
+  bait:
+    name: "<gradient:#f7971e:#ffd200><bold>ᴜᴍᴘᴀɴ ᴘᴀɴᴄɪɴɢᴀɴ sᴘᴇsɪᴀʟ</bold></gradient>"
+    material: PRISMARINE_CRYSTALS
+    custom-model-data: 2002
+    lore:
+      - "<gray>Simpan di inventory untuk meningkatkan"
+      - "<gray>peluang menangkap ikan super langka."
+
+  blast-pickaxe:
+    name: "<gradient:#ff416c:#ff4b2b><bold>ᴘɪᴄᴋᴀxᴇ ʙʟᴀsᴛ ʟᴠ.1 (3x3)</bold></gradient>"
+    material: NETHERITE_PICKAXE
+    custom-model-data: 3001
+    duration-seconds: 345600 # Minimal 4 hari (4 x 24 x 60 x 60)
+    lore:
+      - "<gold>✦ Enchantment: <yellow>Blast Lv.1 (Area 3x3)"
+      - "<red>✦ Masa Aktif: <white>4 Hari sejak ditukar"
+      - "<gray>Otomatis hancur jika durasi 4 hari habis"
+      - "<gray>baik di inventory, chest, maupun mana pun."
+
+trades:
+  bait-trade:
+    enabled: true
+    crystal-cost: 4
+    result-amount: 8
+  pickaxe-trade:
+    enabled: true
+    required-fish-id: "poseidon_heartfish"
+    required-fish-amount: 1
+
+rods:
+  max-tier: 5
+  tiers:
+    1:
+      name: "<white>ᴘᴀɴᴄɪɴɢᴀɴ ᴘᴇᴍᴜʟᴀ (ᴛɪᴇʀ 1)"
+      upgrade-cost-next: 8
+      rare-bonus: 0.0
+      lore:
+        - "<gray>Pancingan dasar untuk mulai memancing."
+      enchantments:
+        LURE: 1
+        UNBREAKING: 2
+    2:
+      name: "<green>ᴘᴀɴᴄɪɴɢᴀɴ ᴀʀᴜs (ᴛɪᴇʀ 2)"
+      upgrade-cost-next: 16
+      rare-bonus: 1.2
+      lore:
+        - "<gray>Tali pancing diperkuat arus samudra."
+        - "<aqua>✦ Bonus Peluang Ikan Langka: <white>+20%"
+      enchantments:
+        LURE: 2
+        LUCK_OF_THE_SEA: 1
+        UNBREAKING: 3
+    3:
+      name: "<aqua>ᴘᴀɴᴄɪɴɢᴀɴ ᴛʀɪsᴜʟᴀ (ᴛɪᴇʀ 3)"
+      upgrade-cost-next: 32
+      rare-bonus: 1.5
+      lore:
+        - "<gray>Ditempa dari karang laut dalam."
+        - "<aqua>✦ Bonus Peluang Ikan Langka: <white>+50%"
+      enchantments:
+        LURE: 3
+        LUCK_OF_THE_SEA: 2
+        UNBREAKING: 4
+    4:
+      name: "<light_purple>ᴘᴀɴᴄɪɴɢᴀɴ ʟᴇᴠɪᴀᴛʜᴀɴ (ᴛɪᴇʀ 4)"
+      upgrade-cost-next: 64
+      rare-bonus: 2.0
+      lore:
+        - "<gray>Memancarkan aura penguasa lautan."
+        - "<aqua>✦ Bonus Peluang Ikan Langka: <white>+100%"
+      enchantments:
+        LURE: 4
+        LUCK_OF_THE_SEA: 4
+        UNBREAKING: 5
+        MENDING: 1
+    5:
+      name: "<gradient:#ffaa00:#ff55ff><bold>ᴊᴀᴠʀᴏᴄᴋ ᴀʙʏssᴀʟ ʀᴏᴅ (ᴛɪᴇʀ 5)</bold></gradient>"
+      upgrade-cost-next: 0
+      rare-bonus: 3.0
+      lore:
+        - "<gray>Pancingan tingkat tertinggi di Javrock SMP!"
+        - "<gold>✦ Kecepatan Tarik Maksimal (Lure VI)"
+        - "<aqua>✦ Bonus Peluang Ikan Langka: <white>+200%"
+      enchantments:
+        LURE: 6
+        LUCK_OF_THE_SEA: 6
+        UNBREAKING: 10
+        MENDING: 1
+
+fishes:
+  crystal_drop_chance: 18.0
+  list:
+    salmon_emas:
+      name: "<yellow>ɪᴋᴀɴ sᴀʟᴍᴏɴ ᴇᴍᴀs"
+      material: SALMON
+      custom-model-data: 1001
+      chance: 12.0
+      sell-money: 250.0
+      sell-points: 0
+      lore:
+        - "<gray>Ikan langka bernilai jual tinggi."
+        - "<green>Harga Jual: <white>$250"
+
+    leviathan_scale:
+      name: "<gradient:#00f5d4:#00bbf9><bold>ɪᴋᴀɴ ʟᴇᴠɪᴀᴛʜᴀɴ ᴀʙʏss</bold></gradient>"
+      material: TROPICAL_FISH
+      custom-model-data: 1004
+      chance: 2.5
+      sell-money: 0.0
+      sell-points: 15
+      lore:
+        - "<gray>Ikan raksasa dari palung terdalam."
+        - "<aqua>✦ Nilai Jual: <white>15 Points (PlayerPoints)"
+
+    celestial_koi:
+      name: "<gradient:#f72585:#7209b7><bold>ᴋᴏɪ ᴄᴇʟᴇsᴛɪᴀʟ ᴋᴜɴᴏ</bold></gradient>"
+      material: PUFFERFISH
+      custom-model-data: 1005
+      chance: 1.0
+      sell-money: 0.0
+      sell-points: 35
+      lore:
+        - "<gray>Ikan legendaris pembawa berkah langit."
+        - "<aqua>✦ Nilai Jual: <white>35 Points (PlayerPoints)"
+
+    poseidon_heartfish:
+      name: "<gradient:#ffbe0b:#fb5607><bold>ᴊᴀɴᴛᴜɴɢ ᴘᴏsᴇɪᴅᴏɴ (ᴍʏᴛʜɪᴄ)</bold></gradient>"
+      material: NAUTILUS_SHELL
+      custom-model-data: 1006
+      chance: 0.25
+      sell-money: 0.0
+      sell-points: 0
+      lore:
+        - "<red><bold>IKAN PALING LANGKA DI SERVER!"
+        - "<gray>Tukarkan di NPC Nelayan untuk mendapatkan"
+        - "<gold>Pickaxe Blast Lv.1 (3x3) <gray>(Durasi 4 Hari)."
